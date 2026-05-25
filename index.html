@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion — Supply Manager Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="login-container" id="loginContainer">
+        <div class="login-card">
+            
+            <h1 class="login-title">Connexion</h1>
+            <p class="login-subtitle">Sélectionnez votre session pour accéder à vos applications.</p>
+
+            <form id="loginForm" novalidate>
+                
+                <div class="input-group">
+                    <label for="userSelect" class="input-label">Utilisateur</label>
+                    <div class="select-wrapper">
+                        <select id="userSelect" class="form-input" required></select>
+                        <svg class="select-arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="passwordInput" class="input-label">Mot de passe</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="passwordInput" class="form-input" placeholder="Saisissez votre mot de passe" required>
+                        <button type="button" id="togglePassword" class="toggle-password-btn" aria-label="Afficher le mot de passe">
+                            <svg class="eye-icon" viewBox="0 0 24 24" id="eyeIcon">
+                                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="error-message" id="loginError">Mot de passe incorrect ou compte bloqué.</div>
+                </div>
+
+                <div class="action-secondary">
+                    <button type="button" id="openForgotModal" class="btn-link">Changer le mot de passe</button>
+                </div>
+
+                <button type="submit" class="btn-submit">Se connecter</button>
+            </form>
+
+        </div>
+    </main>
+
+    <div id="appDashboard" class="dashboard-layout" style="display: none;">
+        <header class="main-header">
+            <div class="header-brand">Supply Manager Pro & GestInvest Pro</div>
+            <div class="header-user">
+                <span id="currentUserDisplay"></span>
+                <button id="logoutBtn" class="btn-logout">Déconnexion</button>
+            </div>
+        </header>
+
+        <!-- Interface Administrateur -->
+        <main id="adminInterface" class="dashboard-content" style="display: none;">
+            <div class="admin-grid">
+                <section class="dashboard-card">
+                    <h2 class="section-title">Choix de sessions</h2>
+                    <div class="app-links-grid">
+                        <a href="https://gsetinvestpro.kesug.com/?i=1" target="_blank" class="app-link-card" id="btnLinkGestInvest">
+                            <h3>GestInvest Pro</h3>
+                            <p>Accès autorisé</p>
+                        </a>
+                        <a href="https://supplymanagerpro.kesug.com/" target="_blank" class="app-link-card" id="btnLinkSupplyManager">
+                            <h3>Supply Manager Pro</h3>
+                            <p>Accès autorisé</p>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="dashboard-card">
+                    <h2 class="section-title">Paramètres — Gestion des sessions</h2>
+                    
+                    <form id="createUserForm" class="inline-form">
+                        <input type="text" id="newUsername" placeholder="Nom d'utilisateur" class="form-input" required>
+                        <select id="newUserRole" class="form-input" required>
+                            <option value="Utilisateur">Utilisateur</option>
+                            <option value="Administrateur">Administrateur</option>
+                        </select>
+                        <input type="password" id="newUserPassword" placeholder="Mot de passe" class="form-input" required>
+                        <button type="submit" class="btn-submit-small">Créer</button>
+                    </form>
+
+                    <div class="table-container">
+                        <table class="users-table">
+                            <thead>
+                                <tr>
+                                    <th>Utilisateur</th>
+                                    <th>Rôle</th>
+                                    <th>Autorisations</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Interface Utilisateur -->
+        <main id="userInterface" class="dashboard-content" style="display: none;">
+            <section class="dashboard-card max-width-md">
+                <h2 class="section-title">Vos applications autorisées</h2>
+                <div id="userAppsGrid" class="app-links-grid"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal changement de mot de passe -->
+    <div class="modal-overlay" id="passwordModal" aria-hidden="true">
+        <div class="modal-card">
+            <h2 class="modal-title">Modifier le mot de passe</h2>
+            <p class="modal-subtitle">Veuillez renseigner les informations suivantes pour mettre à jour vos accès.</p>
+            
+            <form id="changePasswordForm" novalidate>
+                <div class="input-group">
+                    <label for="oldPassword" class="input-label">Ancien mot de passe</label>
+                    <input type="password" id="oldPassword" class="form-input" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="newPassword" class="input-label">Nouveau mot de passe</label>
+                    <input type="password" id="newPassword" class="form-input" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="confirmPassword" class="input-label">Confirmation du mot de passe</label>
+                    <input type="password" id="confirmPassword" class="form-input" required>
+                    <div class="error-message" id="modalError">Les mots de passe ne correspondent pas ou l'ancien est incorrect.</div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="closeModal" class="btn-secondary">Annuler</button>
+                    <button type="submit" class="btn-primary">Confirmer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
